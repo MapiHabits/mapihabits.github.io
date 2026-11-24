@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mapi: hábitos con fotos</title>
-  <meta name="description" content="Mapi es un mapache que te acompaña a cumplir tus tareas del día. Cumples cada una con una foto y, mientras falten, un escudo cubre las apps que tú elijas.">
+  <meta name="description" content="Primero tus hábitos, luego tus apps. Mapi es un mapache que te acompaña a cumplir tus tareas del día: cumples cada una con una foto y tus apps se abren solas.">
   <meta name="theme-color" content="#0E1230">
   <link rel="icon" href="mapi.png">
   <link rel="apple-touch-icon" href="mapi.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Mapi: hábitos con fotos">
-  <meta property="og:description" content="Primero cumples, luego abres. Un mapache que te acompaña a cumplir tus tareas del día.">
+  <meta property="og:description" content="Primero tus hábitos, luego tus apps. Cumple cada uno con una foto y tus apps se abren solas.">
   <meta property="og:url" content="https://mapihabits.github.io/">
   <meta property="og:image" content="https://mapihabits.github.io/img/compartir.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" href="img/mapi-saluda.webp" fetchpriority="high">
-  <link rel="stylesheet" href="portada.css">
+  <!-- La fecha en el enlace hace que el navegador tome la hoja nueva y no la que guardó de antes. -->
+  <link rel="stylesheet" href="portada.css?v=2026-11-24b">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -41,15 +42,16 @@
   </header>
 
   <main id="contenido">
-    <!-- Portada: la noche de Mapi, con su luna. -->
+    <!-- Portada: la noche de Mapi, con su luna (18 nov). Desde el 24 nov dice la frase de las capturas y las apps
+         esperan con su candado alrededor de Mapi. -->
     <section class="hero">
       <div class="estrellas" aria-hidden="true"></div>
       <div class="estrellas estrellas-2" aria-hidden="true"></div>
       <div class="hero-grid">
         <div class="hero-texto">
-          <p class="etiqueta">Hábitos con fotos para iPhone</p>
-          <h1>Primero cumples, <mark>luego abres.</mark></h1>
-          <p class="entrada">Mapi es un mapache que te acompaña a cumplir tus tareas del día. Cumples cada una con una foto y, mientras falten, un escudo cubre las apps que tú elijas.</p>
+          <p class="chip">Hábitos con fotos para iPhone</p>
+          <h1>Primero tus hábitos, <mark>luego tus apps</mark></h1>
+          <p class="entrada">Mapi es un mapache que te acompaña a cumplir tus tareas del día. Mientras falte alguna, un escudo cubre las apps que tú elijas. Cumples cada una con una foto y, con la última, tus apps se abren solas.</p>
           <div class="acciones">
             <a class="sello-tienda" href="https://apps.apple.com/app/id6831907210"><img src="img/descargalo-app-store.svg" alt="Descárgalo en el App Store" width="156" height="52"></a>
             <a class="boton boton-claro" href="#como-funciona">Mira cómo funciona</a>
@@ -83,127 +85,187 @@
             <image class="mapi" href="img/mapi-saluda.webp" x="40" y="70" width="420" height="420" preserveAspectRatio="xMidYMid meet"/>
             <path fill="#FBF8F1" d="M-4000 572 C-2400 560 -1400 586 -800 578 C-400 572 -160 552 120 556 C380 560 520 584 760 580 C1100 574 1400 552 1800 560 C2600 576 3400 556 4500 566 L4500 1600 L-4000 1600Z"/>
           </svg>
+          <!-- Las apps esperan con su candado, como en las capturas (apps genéricas, sin logotipos de nadie). -->
+          <img class="app-pegada app-1" src="img/app-candado-musica.webp" alt="" width="220" height="246">
+          <img class="app-pegada app-2" src="img/app-candado-chat.webp" alt="" width="220" height="247">
+          <img class="app-pegada app-3" src="img/app-candado-video.webp" alt="" width="220" height="192">
+          <img class="app-pegada app-4" src="img/app-candado-corazon.webp" alt="" width="220" height="197">
         </div>
       </div>
       <div class="suelo-espacio" aria-hidden="true"></div>
     </section>
 
-    <!-- Así funciona -->
+    <!-- Así funciona: las tres primeras capturas, cada una con su cielo. -->
     <section class="seccion" id="como-funciona">
       <div class="contenedor">
-        <p class="etiqueta etiqueta-tinta">Así funciona</p>
-        <h2>Tres pasos, todos los días</h2>
+        <p class="chip chip-crema">Así funciona</p>
+        <h2>Tres pasos, <span class="resalta">todos los días</span></h2>
         <ol class="pasos">
-          <li class="paso revela">
-            <div class="telefono"><img src="img/app-inicio.webp" alt="Inicio de Mapi con las tareas del día" width="600" height="1304" loading="lazy"></div>
+          <li class="paso cielo-manana revela">
             <span class="numero" aria-hidden="true">1</span>
-            <h3>Elige tus tareas</h3>
-            <p>Leer, hacer ejercicio, estudiar inglés… Tú decides qué cumplir cada día.</p>
+            <p class="chip">Bloqueo de apps</p>
+            <h3>Tus apps esperan</h3>
+            <p>Mientras te falte una tarea, un escudo cubre las apps que tú elijas.</p>
+            <img class="paso-escena" src="img/escena-01.webp" alt="Inicio de Mapi con 0 de 3 tareas, apps con candado alrededor y el escudo: «Aún no, falta poquito. Termina Leer y tu app vuelve.»" width="900" height="1442" loading="lazy">
           </li>
-          <li class="paso revela">
-            <div class="telefono"><img src="img/app-foto.webp" alt="Una foto de un libro sellada con la patita de Mapi" width="600" height="1304" loading="lazy"></div>
+          <li class="paso cielo-dia revela">
             <span class="numero" aria-hidden="true">2</span>
-            <h3>Tu foto es la prueba</h3>
-            <p>Cumples cada tarea con una foto del momento, y Mapi la sella con su patita.</p>
+            <p class="chip">Fotos</p>
+            <h3>Cada hábito, con una foto</h3>
+            <p>Cumples cada tarea con una foto del momento y Mapi la sella con su patita.</p>
+            <img class="paso-escena" src="img/escena-02.webp" alt="La foto de un libro, sellada con la patita de Mapi" width="900" height="1539" loading="lazy">
           </li>
-          <li class="paso revela">
-            <div class="telefono"><img src="img/app-luna.webp" alt="Mapi celebra con los brazos arriba: doce lunas" width="600" height="1304" loading="lazy"></div>
+          <li class="paso cielo-sol revela">
             <span class="numero" aria-hidden="true">3</span>
-            <h3>Llena la luna</h3>
-            <p>Con la última tarea se llena la luna del día y tus apps se abren solas.</p>
+            <p class="chip">Al cumplir</p>
+            <h3>Y tus apps se abren solas</h3>
+            <p>Con la última tarea se llena la luna del día y tus apps quedan libres hasta mañana.</p>
+            <img class="paso-escena" src="img/escena-03.webp" alt="Mapi celebra la luna llena: tus apps quedan libres hasta mañana" width="900" height="1538" loading="lazy">
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- El escudo -->
-    <section class="seccion noche" id="escudo">
+    <!-- Cada función, con el cielo, la etiqueta, el titular y la escena de su captura (24 nov). -->
+    <section class="banda cielo-tarde oscuro" id="escudo">
       <div class="estrellas estrellas-suaves" aria-hidden="true"></div>
       <div class="contenedor dos">
         <div class="texto revela">
-          <p class="etiqueta">El escudo</p>
-          <h2>Tus apps, cuando cumplas</h2>
+          <p class="chip">Tú decides</p>
+          <h2>Tú eliges qué <span class="resalta">apps esperan</span></h2>
           <p>Mientras falte una tarea, Mapi cubre con un escudo las apps que tú elijas, con Tiempo en pantalla de Apple. Cuando cumples la última, se abren solas.</p>
           <ul class="lista">
-            <li>Tú eliges qué apps cubre.</li>
             <li>Si abres una antes de tiempo, el escudo te dice qué te falta.</li>
             <li>Ves cuántas veces te frenó cada semana.</li>
+            <li>Lo apagas cuando quieras.</li>
           </ul>
         </div>
-        <div class="visual revela">
-          <div class="telefono"><img src="img/app-escudo.webp" alt="Pantalla del escudo: Adiós, distracciones" width="600" height="1304" loading="lazy"></div>
-          <img class="mapi-lado mapi-izq" src="img/mapi-lentes.webp" alt="" width="560" height="560" loading="lazy">
+        <div class="visual-banda revela">
+          <img class="escena-banda" src="img/escena-10.webp" alt="La pantalla del escudo: «Adiós, distracciones», con apps con candado alrededor y la ficha «Lo apagas cuando quieras»" width="900" height="1543" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- Enfoque -->
-    <section class="seccion" id="enfoque">
+    <section class="banda cielo-dia" id="progreso">
       <div class="contenedor dos al-reves">
         <div class="texto revela">
-          <p class="etiqueta etiqueta-tinta">Enfoque</p>
-          <h2>Enfócate boca abajo</h2>
-          <p>Elige cuántos minutos y pon el iPhone boca abajo o bloquéalo: la luna se llena mientras te enfocas. Si te vas a otra app, la cuenta se pausa hasta que vuelvas.</p>
+          <p class="chip">Tu progreso</p>
+          <h2>Tus días, <span class="resalta">en fotos</span></h2>
+          <p>Cada día cumplido llena su luna en el calendario de tu racha, y todas tus fotos quedan juntas, día por día.</p>
           <ul class="lista lista-tinta">
+            <li>Tu progreso te dice cómo vas cada semana.</li>
+            <li>Con Plus, también por mes y por año.</li>
+          </ul>
+        </div>
+        <div class="visual-banda revela">
+          <img class="escena-banda" src="img/escena-06.webp" alt="Tu racha: 45 días seguidos, el calendario de octubre lleno de lunas y la rejilla de tus fotos" width="900" height="1638" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="banda cielo-noche oscuro" id="enfoque">
+      <div class="estrellas estrellas-suaves" aria-hidden="true"></div>
+      <div class="contenedor dos">
+        <div class="texto revela">
+          <p class="chip">Enfoque</p>
+          <h2>Enfócate <span class="resalta">boca abajo</span></h2>
+          <p>Elige cuántos minutos y pon el iPhone boca abajo o bloquéalo: la luna se llena mientras te enfocas. Si te vas a otra app, la cuenta se pausa hasta que vuelvas.</p>
+          <ul class="lista">
             <li>La cuenta se ve en la Isla Dinámica y en la pantalla bloqueada.</li>
             <li>Al terminar, tomas la foto de tu tarea.</li>
           </ul>
         </div>
-        <div class="visual revela">
-          <div class="telefono"><img src="img/app-enfoque.webp" alt="Enfoque en curso: Mapi lee y la cuenta dice 44:55" width="600" height="1304" loading="lazy"></div>
-          <img class="mapi-lado mapi-der" src="img/mapi-lee.webp" alt="" width="400" height="400" loading="lazy">
+        <div class="visual-banda revela">
+          <img class="escena-banda" src="img/escena-04.webp" alt="Enfoque en curso: Mapi lee, la cuenta va en 44:56 y la luna se llena mientras te enfocas" width="900" height="1679" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- Racha -->
-    <section class="seccion crema-oscura" id="racha">
+    <section class="banda cielo-amanecer" id="armario">
+      <div class="contenedor dos al-reves">
+        <div class="texto revela">
+          <p class="chip">Armario</p>
+          <h2>Viste a Mapi <span class="resalta">a tu estilo</span></h2>
+          <p>Gorros, collares, ropa y lugares. Algunas piezas solo se ganan cumpliendo días: la Estrella de oro a los 10, la Corona a los 300.</p>
+          <p class="nota">4 gratis · 11 se ganan cumpliendo · +60 con Plus</p>
+        </div>
+        <div class="visual-banda revela">
+          <img class="escena-banda" src="img/escena-09.webp" alt="El armario de Mapi en la pestaña Cuerpo, con Mapis vestidos de astronauta, de pijama, de verano y de graduado" width="900" height="1492" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="banda cielo-lluvia oscuro" id="racha">
       <div class="contenedor dos">
         <div class="texto revela">
-          <p class="etiqueta etiqueta-tinta">Tu racha</p>
-          <h2>Una racha con paraguas</h2>
+          <p class="chip">Racha</p>
+          <h2>Un mal día no <span class="resalta">rompe tu racha</span></h2>
           <p>Cada día que cumples suma a tu racha. Si un día no alcanzas, un paraguas se abre solo y tu racha sigue.</p>
-          <ul class="lista lista-tinta">
+          <ul class="lista">
             <li>Los paraguas se ganan cumpliendo la meta de la semana.</li>
-            <li>Tu progreso muestra cómo vas, día por día.</li>
+            <li>Con Vacaciones pausas tu racha hasta 14 días.</li>
           </ul>
         </div>
-        <div class="visual revela">
-          <div class="telefono"><img src="img/app-racha.webp" alt="Cuida tu racha: tienes 1 de 2 paraguas" width="600" height="1304" loading="lazy"></div>
-          <img class="mapi-lado mapi-izq" src="img/mapi-paraguas.webp" alt="" width="560" height="560" loading="lazy">
+        <div class="visual-banda revela">
+          <img class="escena-banda" src="img/escena-05.webp" alt="Cuida tu racha: un paraguas listo para el día que no alcances, y Mapi con su paraguas" width="900" height="1606" loading="lazy">
         </div>
       </div>
     </section>
 
-    <!-- Colección -->
-    <section class="seccion" id="coleccion">
-      <div class="contenedor">
-        <p class="etiqueta etiqueta-tinta">Lo que ganas cumpliendo</p>
-        <h2>Lunas, ropa y lugares para Mapi</h2>
-        <div class="tarjetas-dos">
-          <article class="tarjeta-grande revela">
-            <div class="tarjeta-texto">
-              <h3>Lunas que se ganan</h3>
-              <p>Al llegar a tus metas de días seguidos, ganas lunas para tu colección.</p>
-            </div>
-            <div class="telefono telefono-chico"><img src="img/app-luna-rosa.webp" alt="Luna rosa: siete días seguidos" width="600" height="1304" loading="lazy"></div>
-          </article>
-          <article class="tarjeta-grande revela">
-            <div class="tarjeta-texto">
-              <h3>Viste a Mapi a tu estilo</h3>
-              <p>Gorros, collares, ropa y lugares. Algunas piezas solo se ganan cumpliendo días: la Estrella de oro a los 10, la Corona a los 300.</p>
-            </div>
-            <div class="telefono telefono-chico"><img src="img/app-armario.webp" alt="Armario de Mapi con gorros y piezas por ganar" width="600" height="1304" loading="lazy"></div>
-          </article>
+    <section class="banda cielo-plus" id="plus">
+      <div class="contenedor dos dos-plus al-reves">
+        <div class="texto revela">
+          <p class="chip chip-plus">Mapi Plus</p>
+          <h2>Lo esencial es <span class="resalta">gratis</span></h2>
+          <p>El escudo, las fotos y el enfoque son gratis. Mapi Plus agrega widgets, tu progreso por mes y año, y más. Sin trampas: con Plus, Mapi revisa que tus fotos sean de hoy.</p>
+          <p class="nota">Prueba el plan anual 7 días gratis. El precio sale en tu moneda dentro de la app.</p>
+          <div class="tabla-plus">
+            <table>
+              <caption class="solo-lector">Qué trae Mapi gratis y qué agrega Mapi Plus</caption>
+              <thead>
+                <tr><th scope="col"><span class="solo-lector">Función</span></th><th scope="col">Gratis</th><th scope="col" class="col-plus">Plus</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Tu progreso</th><td>Semana</td><td class="col-plus">Mes y año</td></tr>
+                <tr><th scope="row">Resumen de la semana</th><td>Básico</td><td class="col-plus">Completo</td></tr>
+                <tr><th scope="row">Widgets</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
+                <tr><th scope="row">Recordatorios</th><td>2 al día</td><td class="col-plus">A tu medida</td></tr>
+                <tr><th scope="row">Horarios de enfoque</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
+                <tr><th scope="row">Mapi revisa tus fotos</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
+                <tr><th scope="row">Consejos para tus tareas</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
+                <tr><th scope="row">Tu lista de tareas</th><td>Hasta 3</td><td class="col-plus">Sin límite</td></tr>
+                <tr><th scope="row">Archivar tareas</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
+                <tr><th scope="row">Paraguas para tu racha</th><td>Hasta 2</td><td class="col-plus">Hasta 4</td></tr>
+                <tr><th scope="row">Armario de Mapi</th><td>4 piezas</td><td class="col-plus">+60 piezas</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="visual-banda revela">
+          <img class="escena-banda" src="img/escena-08.webp" alt="Mapi revisa una foto con su lupa y avisa: «Esta foto no es de hoy. La tomaste el 3 de noviembre.»" width="900" height="1496" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="banda cielo-luna oscuro" id="coleccion">
+      <div class="estrellas estrellas-suaves" aria-hidden="true"></div>
+      <div class="contenedor dos">
+        <div class="texto revela">
+          <p class="chip">Colección</p>
+          <h2>Colecciona lunas <span class="resalta">cumpliendo</span></h2>
+          <p>Al llegar a tus metas de días seguidos ganas lunas para tu colección: la Luna rosa a los 7 días, la Luna de fresa a los 14, la Luna azul a los 60 y la Superluna a los 100.</p>
+        </div>
+        <div class="visual-banda revela">
+          <img class="escena-banda" src="img/escena-07.webp" alt="La Luna rosa por 7 días seguidos, con las fichas de la Luna de fresa, la Luna azul y la Superluna" width="900" height="1494" loading="lazy">
         </div>
       </div>
     </section>
 
     <!-- Privacidad -->
-    <section class="seccion crema-oscura" id="privacidad">
+    <section class="seccion" id="privacidad">
       <div class="contenedor">
-        <p class="etiqueta etiqueta-tinta">Privacidad</p>
-        <h2>Tus días son tuyos</h2>
+        <p class="chip chip-crema">Privacidad</p>
+        <h2>Tus días <span class="resalta">son tuyos</span></h2>
         <div class="cuadros">
           <div class="cuadro revela">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M4 4l16 16"/></svg>
@@ -230,45 +292,11 @@
       </div>
     </section>
 
-    <!-- Mapi Plus -->
-    <section class="seccion" id="plus">
-      <div class="contenedor dos dos-plus">
-        <div class="texto revela">
-          <p class="etiqueta etiqueta-tinta">Mapi Plus</p>
-          <h2>Lo esencial es gratis</h2>
-          <p>El escudo, las fotos y el enfoque son gratis. Mapi Plus agrega widgets, tu progreso por mes y año, y más.</p>
-          <p class="nota">Prueba el plan anual 7 días gratis. El precio sale en tu moneda dentro de la app.</p>
-          <img class="mapi-plus" src="img/mapi-verano.webp" alt="" width="560" height="560" loading="lazy">
-        </div>
-        <div class="tabla-plus revela">
-          <table>
-            <caption class="solo-lector">Qué trae Mapi gratis y qué agrega Mapi Plus</caption>
-            <thead>
-              <tr><th scope="col"><span class="solo-lector">Función</span></th><th scope="col">Gratis</th><th scope="col" class="col-plus">Plus</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Tu progreso</th><td>Semana</td><td class="col-plus">Mes y año</td></tr>
-              <tr><th scope="row">Resumen de la semana</th><td>Básico</td><td class="col-plus">Completo</td></tr>
-              <tr><th scope="row">Widgets</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
-              <tr><th scope="row">Recordatorios</th><td>2 al día</td><td class="col-plus">A tu medida</td></tr>
-              <tr><th scope="row">Horarios de enfoque</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
-              <tr><th scope="row">Mapi revisa tus fotos</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
-              <tr><th scope="row">Consejos para tus tareas</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
-              <tr><th scope="row">Tareas</th><td>Hasta 3</td><td class="col-plus">Sin límite</td></tr>
-              <tr><th scope="row">Archivar tareas</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
-              <tr><th scope="row">Paraguas para tu racha</th><td>Hasta 2</td><td class="col-plus">Hasta 4</td></tr>
-              <tr><th scope="row">Armario de Mapi</th><td>4 piezas</td><td class="col-plus">+60 piezas</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
     <!-- Preguntas -->
     <section class="seccion crema-oscura" id="preguntas">
       <div class="contenedor angosto">
-        <p class="etiqueta etiqueta-tinta">Preguntas</p>
-        <h2>Lo que más nos preguntan</h2>
+        <p class="chip">Preguntas</p>
+        <h2>Lo que más <span class="resalta">nos preguntan</span></h2>
         <div class="preguntas">
           <details>
             <summary>¿En qué iPhone funciona?</summary>
@@ -303,8 +331,8 @@
       <div class="estrellas estrellas-suaves" aria-hidden="true"></div>
       <div class="contenedor centro revela">
         <img class="mapi-cierre" src="img/mapi-estrellas.webp" alt="Mapi con estrellas en los ojos" width="560" height="560" loading="lazy">
-        <h2>Hoy es un buen día para empezar.</h2>
-        <p class="entrada">Mapi ya está en el App Store, gratis para iPhone.</p>
+        <h2>Hoy es un buen día <span class="resalta">para empezar.</span></h2>
+        <p class="entrada">Primero tus hábitos, luego tus apps. Mapi ya está en el App Store, gratis para iPhone.</p>
         <div class="acciones acciones-centro">
           <a class="sello-tienda" href="https://apps.apple.com/app/id6831907210"><img src="img/descargalo-app-store.svg" alt="Descárgalo en el App Store" width="156" height="52"></a>
           <a class="boton boton-claro" href="https://www.tiktok.com/@mapihabitos" rel="noopener">Sigue a Mapi en TikTok</a>
