@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HPBUNSJ7RD.com.hectorfigueredo.lockin"],
+        "components": [
+          { "/": "/invitacion", "comment": "Invitaciones de Mapi: el código va después de #" },
+          { "/": "/invitacion/*", "comment": "Invitaciones de Mapi: el código va después de #" }
+        ]
+      }
+    ]
+  }
+}
