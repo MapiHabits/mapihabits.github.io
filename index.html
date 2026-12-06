@@ -6,6 +6,8 @@
   <title>Mapi: hábitos con fotos</title>
   <meta name="description" content="Primero tus hábitos, luego tus apps. Mapi es un mapache que te acompaña a cumplir tus tareas del día: cumples cada una con una foto y tus apps se abren solas.">
   <meta name="theme-color" content="#0E1230">
+  <!-- La barra de Safari con el ícono de Mapi, sus estrellas y «Obtener» (6 dic). -->
+  <meta name="apple-itunes-app" content="app-id=6831907210">
   <link rel="icon" href="mapi.png">
   <link rel="apple-touch-icon" href="mapi.png">
   <meta property="og:type" content="website">
@@ -19,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" href="img/mapi-saluda.webp" fetchpriority="high">
   <!-- La fecha en el enlace hace que el navegador tome la hoja nueva y no la que guardó de antes. -->
-  <link rel="stylesheet" href="portada.css?v=2026-11-24b">
+  <link rel="stylesheet" href="portada.css?v=2026-12-06">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -44,6 +46,8 @@
   <main id="contenido">
     <!-- Portada: la noche de Mapi, con su luna (18 nov). Desde el 24 nov dice la frase de las capturas y las apps
          esperan con su candado alrededor de Mapi. -->
+    <!-- Desde el 6 dic, en el celular Mapi va primero, en su colina, y un globo dice qué hace; luego van el
+         titular, el sello y las 5 estrellas. -->
     <section class="hero">
       <div class="estrellas" aria-hidden="true"></div>
       <div class="estrellas estrellas-2" aria-hidden="true"></div>
@@ -51,12 +55,12 @@
         <div class="hero-texto">
           <p class="chip">Hábitos con fotos para iPhone</p>
           <h1>Primero tus hábitos, <mark>luego tus apps</mark></h1>
-          <p class="entrada">Mapi es un mapache que te acompaña a cumplir tus tareas del día. Mientras falte alguna, un escudo cubre las apps que tú elijas. Cumples cada una con una foto y, con la última, tus apps se abren solas.</p>
+          <p class="entrada entrada-larga">Mapi es un mapache que te acompaña a cumplir tus tareas del día. Mientras falte alguna, un escudo cubre las apps que tú elijas. Cumples cada una con una foto y, con la última, tus apps se abren solas.</p>
           <div class="acciones">
             <a class="sello-tienda" href="https://apps.apple.com/app/id6831907210"><img src="img/descargalo-app-store.svg" alt="Descárgalo en el App Store" width="156" height="52"></a>
+            <a class="calificacion solo-estrellas" href="https://apps.apple.com/mx/app/id6831907210?see-all=reviews"><span class="cinco-estrellas" aria-hidden="true"></span><span class="solo-lector">5 de 5 estrellas en el App Store</span></a>
             <a class="boton boton-claro" href="#como-funciona">Mira cómo funciona</a>
           </div>
-          <p class="nota-hero">Gratis · iPhone con iOS 26 o posterior · En español</p>
         </div>
         <div class="hero-escena">
           <div class="luna" aria-hidden="true"></div>
@@ -83,8 +87,10 @@
             <path fill="url(#pasto)" d="M-4000 1600 L-4000 542 C-1200 542 -500 541 -260 536 C-120 532 -20 528 40 516 C100 496 150 474 210 469 C240 467 270 467 300 469 C350 472 395 479 440 490 C500 506 560 528 640 538 C900 548 2500 548 4500 546 L4500 1600Z"/>
             <ellipse cx="250" cy="471" rx="136" ry="10" fill="#08121C" opacity="0.32" filter="url(#difuso)"/>
             <image class="mapi" href="img/mapi-saluda.webp" x="40" y="70" width="420" height="420" preserveAspectRatio="xMidYMid meet"/>
-            <path fill="#FBF8F1" d="M-4000 572 C-2400 560 -1400 586 -800 578 C-400 572 -160 552 120 556 C380 560 520 584 760 580 C1100 574 1400 552 1800 560 C2600 576 3400 556 4500 566 L4500 1600 L-4000 1600Z"/>
+            <path class="ola-crema" fill="#FBF8F1" d="M-4000 572 C-2400 560 -1400 586 -800 578 C-400 572 -160 552 120 556 C380 560 520 584 760 580 C1100 574 1400 552 1800 560 C2600 576 3400 556 4500 566 L4500 1600 L-4000 1600Z"/>
           </svg>
+          <!-- Mapi dice qué hace (6 dic). -->
+          <p class="globo"><span>¡Soy Mapi!</span> <span>Bloqueo tus apps hasta que cumplas con tus hábitos.</span></p>
           <!-- Las apps esperan con su candado, como en las capturas (apps genéricas, sin logotipos de nadie). -->
           <img class="app-pegada app-1" src="img/app-candado-musica.webp" alt="" width="220" height="246">
           <img class="app-pegada app-2" src="img/app-candado-chat.webp" alt="" width="220" height="247">
@@ -136,6 +142,7 @@
           <p>Mientras falte una tarea, Mapi cubre con un escudo las apps que tú elijas, con Tiempo en pantalla de Apple. Cuando cumples la última, se abren solas.</p>
           <ul class="lista">
             <li>Si abres una antes de tiempo, el escudo te dice qué te falta.</li>
+            <li>Cada tarea frena tus apps todo el día o desde la hora que tú elijas.</li>
             <li>Ves cuántas veces te frenó cada semana.</li>
             <li>Lo apagas cuando quieras.</li>
           </ul>
@@ -168,15 +175,15 @@
       <div class="contenedor dos">
         <div class="texto revela">
           <p class="chip">Enfoque</p>
-          <h2>Enfócate <span class="resalta">boca abajo</span></h2>
-          <p>Elige cuántos minutos y pon el iPhone boca abajo o bloquéalo: la luna se llena mientras te enfocas. Si te vas a otra app, la cuenta se pausa hasta que vuelvas.</p>
+          <h2>Mapi se enfoca <span class="resalta">contigo</span></h2>
+          <p>Elige cuántos minutos y Mapi hace tu tarea a tu lado: si estudias, estudia; si lees, lee. La luna se llena mientras te enfocas, aunque bloquees el iPhone. Si te vas a otra app, la cuenta se pausa hasta que vuelvas.</p>
           <ul class="lista">
             <li>La cuenta se ve en la Isla Dinámica y en la pantalla bloqueada.</li>
             <li>Al terminar, tomas la foto de tu tarea.</li>
           </ul>
         </div>
         <div class="visual-banda revela">
-          <img class="escena-banda" src="img/escena-04.webp" alt="Enfoque en curso: Mapi lee, la cuenta va en 44:56 y la luna se llena mientras te enfocas" width="900" height="1679" loading="lazy">
+          <img class="escena-banda" src="img/escena-04.webp" alt="Enfoque en curso: Mapi estudia con su libreta, la cuenta va en 44:49 y la luna se llena mientras te enfocas. Si bloqueas el iPhone, sigue contando." width="900" height="1679" loading="lazy">
         </div>
       </div>
     </section>
@@ -231,6 +238,7 @@
                 <tr><th scope="row">Widgets</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
                 <tr><th scope="row">Recordatorios</th><td>2 al día</td><td class="col-plus">A tu medida</td></tr>
                 <tr><th scope="row">Horarios de enfoque</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
+                <tr><th scope="row">Rincones de enfoque</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
                 <tr><th scope="row">Mapi revisa tus fotos</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
                 <tr><th scope="row">Consejos para tus tareas</th><td><span class="no" aria-label="No">—</span></td><td class="col-plus"><span class="si" aria-label="Sí">✓</span></td></tr>
                 <tr><th scope="row">Tu lista de tareas</th><td>Hasta 3</td><td class="col-plus">Sin límite</td></tr>
@@ -288,6 +296,7 @@
             <p>Tus tareas y fotos se guardan en tu iPhone, con respaldo en tu iCloud privado.</p>
           </div>
         </div>
+        <p class="centro sin-cookies">Este sitio tampoco usa cookies.</p>
         <p class="centro"><a href="privacidad.html">Lee la política de privacidad</a></p>
       </div>
     </section>
@@ -303,8 +312,8 @@
             <p>En iPhone con iOS 26 o posterior.</p>
           </details>
           <details>
-            <summary>¿Está en español?</summary>
-            <p>Sí. Por ahora Mapi está solo en español.</p>
+            <summary>¿En qué idiomas está?</summary>
+            <p>En español y en inglés. Lo cambias dentro de Mapi, en Ajustes › Idioma.</p>
           </details>
           <details>
             <summary>¿Tengo que crear una cuenta?</summary>
@@ -335,6 +344,7 @@
         <p class="entrada">Primero tus hábitos, luego tus apps. Mapi ya está en el App Store, gratis para iPhone.</p>
         <div class="acciones acciones-centro">
           <a class="sello-tienda" href="https://apps.apple.com/app/id6831907210"><img src="img/descargalo-app-store.svg" alt="Descárgalo en el App Store" width="156" height="52"></a>
+          <a class="calificacion solo-estrellas" href="https://apps.apple.com/mx/app/id6831907210?see-all=reviews"><span class="cinco-estrellas" aria-hidden="true"></span><span class="solo-lector">5 de 5 estrellas en el App Store</span></a>
           <a class="boton boton-claro" href="https://www.tiktok.com/@mapihabitos" rel="noopener">Sigue a Mapi en TikTok</a>
         </div>
       </div>
