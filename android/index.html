@@ -389,10 +389,12 @@
         document.title = "Mapi for Android: waitlist";
         document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.getAttribute("data-en"); });
       }
-      // El enlace del pie lleva a la misma página en el otro idioma (y conserva el enlace del amigo, si lo hay).
+      // El enlace del pie lleva a la misma página en el otro idioma (y conserva el enlace del amigo, si lo hay). La clave
+      // de «Confirmar mi correo» no se lleva: la página la quita de la dirección para que nadie la comparta sin querer.
       var otroIdioma = document.getElementById("otro-idioma");
       try {
         var q = new URLSearchParams(location.search);
+        q.delete("confirmar");
         q.set("lang", ingles ? "es" : "en");
         otroIdioma.href = "?" + q.toString();
       } catch (e) { otroIdioma.href = ingles ? "?lang=es" : "?lang=en"; }
