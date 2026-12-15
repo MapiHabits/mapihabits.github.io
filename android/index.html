@@ -143,9 +143,6 @@
       outline: 3px solid var(--tinta); outline-offset: 3px;
     }
     .boton-luna { background: var(--luna); box-shadow: 0 10px 24px rgba(18, 22, 58, 0.16); }
-    .boton-claro { min-height: 50px; background: var(--campo); font-size: 17px; }
-    .dos { display: flex; gap: 10px; margin-top: 10px; }
-    .dos .boton { flex: 1; min-width: 0; padding: 0 12px; }
 
     /* Ya tiene su lugar: su boleto, su enlace y cómo subir. */
     .listo { text-align: center; }
@@ -176,18 +173,22 @@
     .junto { white-space: nowrap; }
     .amigos { margin: 14px 4px 0; font: 800 16px/1.35 var(--redonda); }
     .amigos:empty { display: none; }
-    .chica { margin: 10px 4px 0; color: var(--gris); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
-    .chica[hidden] { display: none; }
     .otra { margin-top: 12px; font-size: 14px; color: var(--gris); }
+    /* Copiar y WhatsApp, chiquitos bajo «Compartir mi enlace»: en el celular, Compartir ya los trae. */
+    .extras { margin: 12px 0 0; color: var(--gris); font-size: 15px; }
+    .extras .otra { margin-top: 0; font-size: 15px; }
     /* Lo que toca hacer con el correo: amarillo claro si falta confirmarlo y verde claro si ya quedó. */
     .aviso-correo {
-      margin: 0 4px 16px; padding: 12px 14px; border-radius: 14px; background: #FFF3CC; color: var(--tinta);
-      font: 700 15px/1.45 var(--normal); overflow-wrap: anywhere;
+      margin: 0 4px 16px; padding: 12px 14px; border-radius: 14px; background: #FFF3CC; color: var(--tinta-suave);
+      font: 15px/1.4 var(--normal); overflow-wrap: anywhere;
     }
+    .aviso-correo strong { display: block; color: var(--tinta); font: 800 16px/1.3 var(--redonda); }
+    .aviso-correo strong:empty { display: none; }
     .aviso-correo.hecho { background: #E2F6D8; }
     .aviso-correo[hidden] { display: none; }
 
     .nota { max-width: 340px; margin: 18px auto 0; color: var(--texto-pasto); font-size: 15px; line-height: 1.45; }
+    .nota[hidden] { display: none; }
     .pie { margin: 14px auto 0; max-width: 360px; font-size: 15px; line-height: 1.6; }
     .pie a { color: var(--texto-pasto); }
     .marca { max-width: 360px; margin: 10px auto 0; color: var(--texto-pasto); font-size: 12.5px; line-height: 1.5; opacity: 0.8; }
@@ -267,22 +268,18 @@
           <span class="boleto-numero" id="lugar"></span>
           <span class="boleto-total" id="de-total"></span>
         </div>
-        <p class="aviso-correo" id="aviso-correo" hidden></p>
+        <p class="aviso-correo" id="aviso-correo" hidden><strong id="aviso-titulo"></strong><span id="aviso-texto"></span></p>
         <div id="para-compartir">
-          <p class="sube"><span data-en="For every friend who signs up with your link and confirms their email,">Por cada amigo que se anote con tu enlace y confirme su correo,</span> <strong data-en="you move up 10 spots.">subes 10 lugares.</strong></p>
+          <p class="sube"><strong data-en="Move up 10 spots">Sube 10 lugares</strong> <span data-en="for every friend who signs up with your link and confirms their email.">por cada amigo que se anote con tu enlace y confirme su correo.</span></p>
           <p class="enlace-texto" id="enlace"></p>
           <button class="boton boton-luna" type="button" id="compartir" data-en="Share my link">Compartir mi enlace</button>
-          <div class="dos">
-            <button class="boton boton-claro" type="button" id="copiar" data-en="Copy link">Copiar enlace</button>
-            <a class="boton boton-claro" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
+          <p class="extras"><button class="otra" type="button" id="copiar" data-en="Copy link">Copiar enlace</button> · <a class="otra" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></p>
           <p class="amigos" id="amigos"></p>
-          <p class="chica" data-en="Only friends who confirm their email count, so no one moves up with made-up emails.">Solo cuentan los amigos que confirman su correo: así nadie sube con correos inventados.</p>
         </div>
         <button class="otra" type="button" id="otra" data-en="Sign up someone else">Anotar a otra persona</button>
       </div>
 
-      <p class="nota" data-en="We'll email you to confirm your spot, and after that only to invite you to try it and to tell you when it's out. No ads.">Te mandamos un correo para confirmar tu lugar, y después solo para invitarte a probarla y avisarte cuando salga. Nada de publicidad.</p>
+      <p class="nota" id="nota" data-en="We'll email you to confirm your spot, and after that only to invite you to try it and to tell you when it's out. No ads.">Te mandamos un correo para confirmar tu lugar, y después solo para invitarte a probarla y avisarte cuando salga. Nada de publicidad.</p>
       <p class="pie">
         <a href="https://apps.apple.com/app/id6831907210" data-en="Have an iPhone? Mapi is on the App Store">¿Tienes iPhone? Mapi ya está en el App Store</a><br>
         <a href="../" data-en="Home">Inicio</a> · <a href="../privacidad.html#lista-android" data-en="Privacy">Privacidad</a> · <a id="otro-idioma" href="?lang=en" lang="en" hreflang="en">English</a>
@@ -303,6 +300,7 @@
       // Con menos de 100 en la fila no se dice cuántos van ni el lugar exacto: un «#3» se ve vacío. Mientras tanto, el
       // boleto dice entre los primeros cuántos estás (10, 25, 50 o 100), que es cierto y se siente bien.
       var MINIMO = 100;
+      function primerNombre(n) { return String(n || "").trim().split(/\s+/)[0] || n; }
       function rango(lugar) { return lugar <= 10 ? 10 : lugar <= 25 ? 25 : lugar <= 50 ? 50 : 100; }
 
       // El idioma (15 dic): en español, salvo que todo indique que la persona no habla español. Antes bastaba con
@@ -334,8 +332,8 @@
         muchas: "Lots of people are signing up right now. Try again in a few minutes.",
         red: "We couldn't save your spot. Check your connection and try again.",
         mandando: "Saving your spot…",
-        listo: function (n) { return "You're in, " + n + "!"; },
-        hola: function (n) { return "Welcome back, " + n + "!"; },
+        listo: function (n) { return "You're in, " + primerNombre(n) + "!"; },
+        hola: function (n) { return "Welcome back, " + primerNombre(n) + "!"; },
         de: function (n) { return "of " + numero(n); },
         tuLugar: "Your spot in line",
         entreLos: "You're among the first",
@@ -346,10 +344,12 @@
           if (otros) { return n === 1 ? "1 more still needs to confirm their email." : numero(n) + " more still need to confirm their email."; }
           return n === 1 ? "1 friend joined with your link and still needs to confirm their email." : numero(n) + " friends joined with your link and still need to confirm their email.";
         },
-        aviso: function (c) { return "We sent an email to " + c + ". Open it and tap \u201cConfirm my email\u201d so we can invite you. Can't find it? Check spam."; },
-        porConfirmar: "You still need to confirm your email: look for the one we sent you (or check spam).",
-        confirmado: function (n) { return "Email confirmed, " + n + "!"; },
-        yaConfirmado: "Your email is confirmed. We'll write when it's your turn to try it and when it's out.",
+        // Cada aviso del correo: [lo importante, en negritas; el detalle].
+        aviso: function (c) { return ["Confirm your email", "We sent it to " + c + ". Don't see it? Check Promotions or spam."]; },
+        porConfirmar: ["Confirm your email", "Look for the one we sent you (also in Promotions or spam)."],
+        confirmado: function (n) { return "Email confirmed, " + primerNombre(n) + "!"; },
+        trasConfirmar: ["", "We'll write when it's your turn to try it and when it's out."],
+        yaConfirmado: ["Your email is already confirmed", "We'll write when it's your turn to try it."],
         malEnlace: "That confirmation link doesn't work. Sign up again with your email and we'll send you another one.",
         redConfirmar: "We couldn't confirm your email. Check your connection and tap the button in the email again.",
         invitado: "A friend invited you",
@@ -362,8 +362,8 @@
         muchas: "Hay muchas personas anotándose. Intenta otra vez en unos minutos.",
         red: "No pudimos apartar tu lugar. Revisa tu conexión e intenta otra vez.",
         mandando: "Apartando tu lugar…",
-        listo: function (n) { return "¡Listo, " + n + "!"; },
-        hola: function (n) { return "¡Hola de nuevo, " + n + "!"; },
+        listo: function (n) { return "¡Listo, " + primerNombre(n) + "!"; },
+        hola: function (n) { return "¡Hola de nuevo, " + primerNombre(n) + "!"; },
         de: function (n) { return "de " + numero(n); },
         tuLugar: "Tu lugar en la fila",
         entreLos: "Estás entre los primeros",
@@ -374,10 +374,11 @@
           if (otros) { return n === 1 ? "A 1 más le falta confirmar su correo." : "A " + numero(n) + " más les falta confirmar su correo."; }
           return n === 1 ? "1 amigo se anotó con tu enlace y le falta confirmar su correo." : numero(n) + " amigos se anotaron con tu enlace y les falta confirmar su correo.";
         },
-        aviso: function (c) { return "Te mandamos un correo a " + c + ". Ábrelo y toca «Confirmar mi correo» para que podamos invitarte. ¿No lo ves? Revisa en spam."; },
-        porConfirmar: "Falta que confirmes tu correo: busca el que te mandamos (o revisa en spam).",
-        confirmado: function (n) { return "¡Correo confirmado, " + n + "!"; },
-        yaConfirmado: "Tu correo quedó confirmado. Te escribimos cuando te toque probarla y cuando salga.",
+        aviso: function (c) { return ["Confirma tu correo", "Te lo mandamos a " + c + ". ¿No lo ves? Busca en Promociones o spam."]; },
+        porConfirmar: ["Confirma tu correo", "Busca el que te mandamos (también en Promociones o spam)."],
+        confirmado: function (n) { return "¡Correo confirmado, " + primerNombre(n) + "!"; },
+        trasConfirmar: ["", "Te escribimos cuando te toque probarla y cuando salga."],
+        yaConfirmado: ["Tu correo ya está confirmado", "Te escribimos cuando te toque probarla."],
         malEnlace: "Ese enlace para confirmar no sirve. Anótate otra vez con tu correo y te mandamos otro.",
         redConfirmar: "No pudimos confirmar tu correo. Revisa tu conexión y vuelve a tocar el botón del correo.",
         invitado: "Te invitó un amigo",
@@ -484,12 +485,16 @@
           $("amigos").textContent = linea.join(" ");
         }
         // Abajo: que busque el correo para confirmarlo, que ya quedó confirmado o que todavía le falta.
-        var aviso = modo === "confirmado" || (modo === "nuevo" && datos && datos.confirmed === true) ? t.yaConfirmado
+        var aviso = modo === "confirmado" ? t.trasConfirmar
+          : modo === "nuevo" && datos && datos.confirmed === true ? t.yaConfirmado
           : modo === "nuevo" && correoEscrito ? t.aviso(correoEscrito)
-          : modo === "regreso" && datos && datos.confirmed === false ? t.porConfirmar : "";
+          : modo === "regreso" && datos && datos.confirmed === false ? t.porConfirmar : null;
         $("aviso-correo").hidden = !aviso;
-        $("aviso-correo").textContent = aviso;
-        $("aviso-correo").classList.toggle("hecho", aviso === t.yaConfirmado);
+        $("aviso-titulo").textContent = aviso ? aviso[0] : "";
+        $("aviso-texto").textContent = aviso ? aviso[1] : "";
+        $("aviso-correo").classList.toggle("hecho", aviso === t.trasConfirmar || aviso === t.yaConfirmado);
+        // La promesa de abajo («Te mandamos un correo…») ya la dice el aviso.
+        $("nota").hidden = true;
         $("mapi").src = "../img/mapi-estrellas.webp";
         forma.hidden = true;
         listo.hidden = false;
@@ -662,6 +667,7 @@
         sugerencia.hidden = true;
         listo.hidden = true;
         forma.hidden = false;
+        $("nota").hidden = false;
         $("mapi").src = "../img/mapi-saluda.webp";
         nombre.focus();
       });
