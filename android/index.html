@@ -278,7 +278,7 @@
       <p class="nota" data-en="We'll only email you to invite you to try it and to tell you when it's out. No ads.">Solo te escribimos para invitarte a probarla y para avisarte cuando salga. Nada de publicidad.</p>
       <p class="pie">
         <a href="https://apps.apple.com/app/id6831907210" data-en="Have an iPhone? Mapi is on the App Store">¿Tienes iPhone? Mapi ya está en el App Store</a><br>
-        <a href="../" data-en="Home">Inicio</a> · <a href="../privacidad.html#lista-android" data-en="Privacy">Privacidad</a>
+        <a href="../" data-en="Home">Inicio</a> · <a href="../privacidad.html#lista-android" data-en="Privacy">Privacidad</a> · <a id="otro-idioma" href="?lang=en" lang="en" hreflang="en">English</a>
       </p>
       <p class="marca" data-en="Android is a trademark of Google LLC.">Android es una marca comercial de Google LLC.</p>
     </section>
@@ -298,8 +298,27 @@
       var MINIMO = 100;
       function rango(lugar) { return lugar <= 10 ? 10 : lugar <= 25 ? 25 : lugar <= 50 ? 50 : 100; }
 
-      // En inglés si el teléfono no está en español, como la app y la invitación.
-      var ingles = !/^es\b/i.test(navigator.language || "es");
+      // El idioma (15 dic): en español, salvo que todo indique que la persona no habla español. Antes bastaba con
+      // que el primer idioma del teléfono fuera el inglés, y mucha gente en México lo tiene en inglés con la región
+      // en México («en-MX») y el español de segundo: veía en inglés una página a la que llegó desde la portada o
+      // desde un video en español. Ahora sale en español si el español está en cualquier lugar de la lista de
+      // idiomas, si la región es de un país donde se habla español o si la hora del teléfono es de uno de esos
+      // países. Con «?lang=en» o «?lang=es» se elige a mano (es el enlace del pie).
+      var PAISES = /^(MX|ES|CO|AR|PE|VE|CL|EC|GT|CU|BO|DO|HN|PY|SV|NI|CR|PA|UY|PR|GQ|419)$/i;
+      var ZONAS = /^(America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Guatemala|El_Salvador|Tegucigalpa|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico|Bogota|Caracas|Lima|Guayaquil|La_Paz|Santiago|Punta_Arenas|Asuncion|Montevideo|Buenos_Aires|Cordoba|Mendoza|Catamarca|Jujuy|Argentina\/[A-Za-z_]+)|Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|Africa\/Malabo|Pacific\/Galapagos|Pacific\/Easter)$/;
+      function idiomaElegido() {
+        var pedido = null;
+        try { pedido = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+        if (pedido === "es" || pedido === "en") return pedido;
+        var lista = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "es"];
+        for (var i = 0; i < lista.length; i++) {
+          var partes = String(lista[i]).split(/[-_]/);
+          if (/^es$/i.test(partes[0]) || PAISES.test(partes[partes.length - 1] || "")) return "es";
+        }
+        try { if (ZONAS.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "")) return "es"; } catch (e) {}
+        return "en";
+      }
+      var ingles = idiomaElegido() === "en";
       var numero = function (n) { return Number(n).toLocaleString(ingles ? "en-US" : "es-MX"); };
       var t = ingles ? {
         nombre: "Type your name.",
@@ -345,6 +364,15 @@
         document.title = "Mapi for Android: waitlist";
         document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.getAttribute("data-en"); });
       }
+      // El enlace del pie lleva a la misma página en el otro idioma (y conserva el enlace del amigo, si lo hay).
+      var otroIdioma = document.getElementById("otro-idioma");
+      try {
+        var q = new URLSearchParams(location.search);
+        q.set("lang", ingles ? "es" : "en");
+        otroIdioma.href = "?" + q.toString();
+      } catch (e) { otroIdioma.href = ingles ? "?lang=es" : "?lang=en"; }
+      otroIdioma.textContent = ingles ? "Español" : "English";
+      otroIdioma.lang = otroIdioma.hreflang = ingles ? "es" : "en";
 
       var $ = function (id) { return document.getElementById(id); };
       var forma = $("lista"), nombre = $("nombre"), correo = $("correo"), acepto = $("acepto"), sitio = $("sitio");
