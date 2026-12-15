@@ -179,6 +179,13 @@
     .chica { margin: 10px 4px 0; color: var(--gris); font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
     .chica[hidden] { display: none; }
     .otra { margin-top: 12px; font-size: 14px; color: var(--gris); }
+    /* Lo que toca hacer con el correo: amarillo claro si falta confirmarlo y verde claro si ya quedó. */
+    .aviso-correo {
+      margin: 0 4px 16px; padding: 12px 14px; border-radius: 14px; background: #FFF3CC; color: var(--tinta);
+      font: 700 15px/1.45 var(--normal); overflow-wrap: anywhere;
+    }
+    .aviso-correo.hecho { background: #E2F6D8; }
+    .aviso-correo[hidden] { display: none; }
 
     .nota { max-width: 340px; margin: 18px auto 0; color: var(--texto-pasto); font-size: 15px; line-height: 1.45; }
     .pie { margin: 14px auto 0; max-width: 360px; font-size: 15px; line-height: 1.6; }
@@ -260,8 +267,9 @@
           <span class="boleto-numero" id="lugar"></span>
           <span class="boleto-total" id="de-total"></span>
         </div>
+        <p class="aviso-correo" id="aviso-correo" hidden></p>
         <div id="para-compartir">
-          <p class="sube"><span data-en="For every friend who signs up with your link,">Por cada amigo que se anote con tu enlace,</span> <strong data-en="you move up 10 spots.">subes 10 lugares.</strong></p>
+          <p class="sube"><span data-en="For every friend who signs up with your link and confirms their email,">Por cada amigo que se anote con tu enlace y confirme su correo,</span> <strong data-en="you move up 10 spots.">subes 10 lugares.</strong></p>
           <p class="enlace-texto" id="enlace"></p>
           <button class="boton boton-luna" type="button" id="compartir" data-en="Share my link">Compartir mi enlace</button>
           <div class="dos">
@@ -269,13 +277,12 @@
             <a class="boton boton-claro" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
           </div>
           <p class="amigos" id="amigos"></p>
-          <p class="chica" data-en="Before inviting anyone, we check the line: fake emails don't count.">Antes de invitar revisamos la fila: los correos falsos no cuentan.</p>
+          <p class="chica" data-en="Only friends who confirm their email count, so no one moves up with made-up emails.">Solo cuentan los amigos que confirman su correo: así nadie sube con correos inventados.</p>
         </div>
-        <p class="chica" id="aviso-correo" hidden></p>
         <button class="otra" type="button" id="otra" data-en="Sign up someone else">Anotar a otra persona</button>
       </div>
 
-      <p class="nota" data-en="We'll only email you to invite you to try it and to tell you when it's out. No ads.">Solo te escribimos para invitarte a probarla y para avisarte cuando salga. Nada de publicidad.</p>
+      <p class="nota" data-en="We'll email you to confirm your spot, and after that only to invite you to try it and to tell you when it's out. No ads.">Te mandamos un correo para confirmar tu lugar, y después solo para invitarte a probarla y avisarte cuando salga. Nada de publicidad.</p>
       <p class="pie">
         <a href="https://apps.apple.com/app/id6831907210" data-en="Have an iPhone? Mapi is on the App Store">¿Tienes iPhone? Mapi ya está en el App Store</a><br>
         <a href="../" data-en="Home">Inicio</a> · <a href="../privacidad.html#lista-android" data-en="Privacy">Privacidad</a> · <a id="otro-idioma" href="?lang=en" lang="en" hreflang="en">English</a>
@@ -287,8 +294,8 @@
   <script>
     (function () {
       // La base de Mapi (Supabase). La llave «publishable» es pública, como en la app: con ella esta página solo puede
-      // anotar (join_android_waitlist) y ver un lugar con el código de un enlace (android_waitlist_place). Nadie puede
-      // leer la lista con ella.
+      // anotar (join_android_waitlist), ver un lugar con el código de un enlace (android_waitlist_place) y confirmar un
+      // correo con la clave que le llegó (confirm_android_waitlist). Nadie puede leer la lista con ella.
       var BASE = "https://ceyhffovlfsdvxmyffmr.supabase.co/rest/v1/rpc/";
       var LLAVE = "sb_publishable_rDWR4y3_4r-VonYk4oJdVw_rwDUwOro";
       var ENLACE = "mapihabitos.com/android?r=";
@@ -335,7 +342,16 @@
         deLaFila: "in line",
         contador: function (n) { return numero(n) + " people already in line"; },
         amigos: function (n) { return n === 1 ? "1 friend joined with your link!" : numero(n) + " friends joined with your link!"; },
-        aviso: function (c) { return "We'll email " + c + " when it's out, and sooner if it's your turn to try it."; },
+        faltan: function (n, otros) {
+          if (otros) { return n === 1 ? "1 more still needs to confirm their email." : numero(n) + " more still need to confirm their email."; }
+          return n === 1 ? "1 friend joined with your link and still needs to confirm their email." : numero(n) + " friends joined with your link and still need to confirm their email.";
+        },
+        aviso: function (c) { return "We sent an email to " + c + ". Open it and tap \u201cConfirm my email\u201d so we can invite you. Can't find it? Check spam."; },
+        porConfirmar: "You still need to confirm your email: look for the one we sent you (or check spam).",
+        confirmado: function (n) { return "Email confirmed, " + n + "!"; },
+        yaConfirmado: "Your email is confirmed. We'll write when it's your turn to try it and when it's out.",
+        malEnlace: "That confirmation link doesn't work. Sign up again with your email and we'll send you another one.",
+        redConfirmar: "We couldn't confirm your email. Check your connection and tap the button in the email again.",
         invitado: "A friend invited you",
         copiado: "Copied!",
         compartir: "I'm in line to try Mapi on Android before anyone else. Mapi blocks your apps until you finish your habits. Save your spot with my link:"
@@ -354,7 +370,16 @@
         deLaFila: "de la fila",
         contador: function (n) { return "Ya somos " + numero(n) + " en la fila"; },
         amigos: function (n) { return n === 1 ? "¡1 amigo se anotó con tu enlace!" : "¡" + numero(n) + " amigos se anotaron con tu enlace!"; },
-        aviso: function (c) { return "Te escribimos a " + c + " cuando salga, y antes si te toca probarla."; },
+        faltan: function (n, otros) {
+          if (otros) { return n === 1 ? "A 1 más le falta confirmar su correo." : "A " + numero(n) + " más les falta confirmar su correo."; }
+          return n === 1 ? "1 amigo se anotó con tu enlace y le falta confirmar su correo." : numero(n) + " amigos se anotaron con tu enlace y les falta confirmar su correo.";
+        },
+        aviso: function (c) { return "Te mandamos un correo a " + c + ". Ábrelo y toca «Confirmar mi correo» para que podamos invitarte. ¿No lo ves? Revisa en spam."; },
+        porConfirmar: "Falta que confirmes tu correo: busca el que te mandamos (o revisa en spam).",
+        confirmado: function (n) { return "¡Correo confirmado, " + n + "!"; },
+        yaConfirmado: "Tu correo quedó confirmado. Te escribimos cuando te toque probarla y cuando salga.",
+        malEnlace: "Ese enlace para confirmar no sirve. Anótate otra vez con tu correo y te mandamos otro.",
+        redConfirmar: "No pudimos confirmar tu correo. Revisa tu conexión y vuelve a tocar el botón del correo.",
         invitado: "Te invitó un amigo",
         copiado: "¡Copiado!",
         compartir: "Estoy en la fila para probar Mapi en Android antes que nadie. Mapi bloquea tus apps hasta que cumplas con tus hábitos. Aparta tu lugar con mi enlace:"
@@ -422,8 +447,10 @@
       }
 
       // El boleto: tu lugar, tu enlace y cuántos amigos se anotaron con él.
-      function muestraLugar(g, datos, nuevo, correoEscrito) {
-        $("saludo").textContent = nuevo ? t.listo(g.nombre) : t.hola(g.nombre);
+      // modo: "nuevo" (se acaba de anotar), "regreso" (volvió a la página) o "confirmado" (tocó el botón del correo).
+      function muestraLugar(g, datos, modo, correoEscrito) {
+        $("saludo").textContent = modo === "confirmado" ? t.confirmado(g.nombre)
+          : modo === "nuevo" ? t.listo(g.nombre) : t.hola(g.nombre);
         var conLugar = !!datos && datos.place != null;
         $("boleto").hidden = !conLugar;
         if (conLugar) {
@@ -446,31 +473,71 @@
             caja.appendChild(pedazo);
           });
           $("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(t.compartir + " " + miEnlace);
+          // Los amigos que ya confirmaron su correo (los que te suben) y los que todavía no.
           var amigos = datos ? Number(datos.friends) || 0 : 0;
-          $("amigos").textContent = amigos > 0 ? t.amigos(amigos) : "";
+          var faltan = datos ? Number(datos.pending) || 0 : 0;
+          var linea = [];
+          if (amigos > 0) { linea.push(t.amigos(amigos)); }
+          if (faltan > 0) { linea.push(t.faltan(faltan, amigos > 0)); }
+          $("amigos").textContent = linea.join(" ");
         }
-        $("aviso-correo").hidden = !correoEscrito;
-        $("aviso-correo").textContent = correoEscrito ? t.aviso(correoEscrito) : "";
+        // Abajo: que busque el correo para confirmarlo, que ya quedó confirmado o que todavía le falta.
+        var aviso = modo === "confirmado" || (modo === "nuevo" && datos && datos.confirmed === true) ? t.yaConfirmado
+          : modo === "nuevo" && correoEscrito ? t.aviso(correoEscrito)
+          : modo === "regreso" && datos && datos.confirmed === false ? t.porConfirmar : "";
+        $("aviso-correo").hidden = !aviso;
+        $("aviso-correo").textContent = aviso;
+        $("aviso-correo").classList.toggle("hecho", aviso === t.yaConfirmado);
         $("mapi").src = "../img/mapi-estrellas.webp";
         forma.hidden = true;
         listo.hidden = false;
       }
 
+      // El botón «Confirmar mi correo» del correo abre esta página con ?confirmar=…. La clave se quita de la dirección
+      // en cuanto se lee, para que no se quede en el historial ni se comparta sin querer.
+      var clave = null;
+      try {
+        var params = new URLSearchParams(location.search);
+        if (params.has("confirmar")) {
+          clave = (params.get("confirmar") || "").toLowerCase();
+          params.delete("confirmar");
+          var resto = params.toString();
+          history.replaceState(null, "", location.pathname + (resto ? "?" + resto : "") + location.hash);
+        }
+      } catch (e) {}
+
       // Al abrir: cuántos van en la fila y, si ya te anotaste en este teléfono, tu lugar de hoy.
       var guardado = leeGuardado();
-      if (ref && !guardado) { $("chip").textContent = t.invitado; }
-      llama("android_waitlist_place", { p_code: guardado ? guardado.code : null }).then(function (r) {
-        if (!r.ok) {
-          if (guardado) { muestraLugar(guardado, null, false, null); }
-          return;
-        }
-        muestraContador(r.datos.total);
-        if (guardado && r.datos.place != null) {
-          muestraLugar(guardado, r.datos, false, null);
-        } else if (guardado) {
-          olvida();
-        }
-      });
+      if (clave !== null) {
+        // Confirma el correo y enseña el boleto, aunque se haya anotado en otro teléfono.
+        forma.hidden = true;
+        llama("confirm_android_waitlist", { p_token: clave }).then(function (r) {
+          if (r.ok && r.datos && r.datos.code) {
+            var g = { code: r.datos.code, nombre: r.datos.name || (guardado && guardado.nombre) || "" };
+            guarda(g);
+            muestraContador(r.datos.total);
+            muestraLugar(g, r.datos, "confirmado", null);
+            listo.focus();
+          } else {
+            forma.hidden = false;
+            avisa(r.motivo === "bad_token" ? t.malEnlace : t.redConfirmar);
+          }
+        });
+      } else {
+        if (ref && !guardado) { $("chip").textContent = t.invitado; }
+        llama("android_waitlist_place", { p_code: guardado ? guardado.code : null }).then(function (r) {
+          if (!r.ok) {
+            if (guardado) { muestraLugar(guardado, null, "regreso", null); }
+            return;
+          }
+          muestraContador(r.datos.total);
+          if (guardado && r.datos.place != null) {
+            muestraLugar(guardado, r.datos, "regreso", null);
+          } else if (guardado) {
+            olvida();
+          }
+        });
+      }
 
       // Lo mismo que revisa la base, para avisar antes de mandar.
       function limpio(s) { return (s || "").replace(/\s+/g, " ").trim(); }
@@ -533,7 +600,7 @@
           if (r.ok) {
             var g = { code: r.datos && r.datos.code, nombre: n };
             if (g.code) { guarda(g); }
-            muestraLugar(g, r.datos, true, c);
+            muestraLugar(g, r.datos, "nuevo", c);
             listo.focus();
           } else if (r.motivo === "bad_name") {
             avisa(t.nombre, nombre);
