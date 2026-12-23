@@ -176,6 +176,7 @@
         document.documentElement.lang = "en";
         document.title = "You're invited to Mapi";
         document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.getAttribute("data-en"); });
+        document.querySelectorAll('a[href^="../privacidad.html"]').forEach(function (a) { a.href = a.getAttribute("href").replace("privacidad.html", "privacy.html"); });
       }
     })();
   </script>

@@ -389,6 +389,7 @@
         document.documentElement.lang = "en";
         document.title = "Mapi for Android: waitlist";
         document.querySelectorAll("[data-en]").forEach(function (el) { el.textContent = el.getAttribute("data-en"); });
+        document.querySelectorAll('a[href^="../privacidad.html"]').forEach(function (a) { a.href = a.getAttribute("href").replace("privacidad.html", "privacy.html"); });
       }
       // El enlace del pie lleva a la misma página en el otro idioma (y conserva el enlace del amigo, si lo hay). La clave
       // de «Confirmar mi correo» no se lleva: la página la quita de la dirección para que nadie la comparta sin querer.
