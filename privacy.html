@@ -22,7 +22,7 @@
   </header>
 
   <main>
-    <p class="nota">Last updated: December 26, 2026</p>
+    <p class="nota">Last updated: December 27, 2026</p>
 
     <section class="tarjeta">
       <h2>In short</h2>
@@ -31,7 +31,8 @@
         <li>Your tasks, your photos and your streak stay on your phone and, if you leave the backup on, in your iCloud or Google account. We can't see them.</li>
         <li>If you use streaks with friends or Your family, a Mapi database stores only what they need to work between two phones, such as your nickname and how each day went. Never your photos or your location.</li>
         <li>Before connecting their child's iPhone to Your family, an adult sees what is stored about their child and gives permission. Without that permission, the child's iPhone doesn't send anything.</li>
-        <li>There are no ads and no tracking. To improve the app we use usage statistics from PostHog, without your photos, your tasks, your name or your location. You can turn them off in Settings, and they aren't sent from a child's iPhone.</li>
+        <li>There are no ads and no tracking. To improve the app we use usage statistics from PostHog, without your photos, your tasks, your name or your location. You can turn them off in Settings, and they aren't sent from a child's iPhone or if your iPhone tells Mapi you're under 18.</li>
+        <li>Where a law requires it, Mapi asks your iPhone which age group you're in. It doesn't ask for documents or your date of birth, and the answer never leaves your iPhone.</li>
         <li>If you cancel Mapi Plus from the app and tell us why, your answer reaches us without your name or your email.</li>
         <li>If you join the waitlist for Mapi on Android, we keep your name and your email only to invite you to try it and to tell you when it's out.</li>
         <li>We don't sell your data or share it with anyone, except the people you choose to share a streak or a family with.</li>
@@ -41,6 +42,7 @@
     </section>
 
     <p>This policy is for Mapi on iPhone, iPad and Android. When it says “iPhone”, it also applies to the iPad. What changes on Android is all together, in <a href="#android">“If you use Mapi on Android”</a>.</p>
+    <p>What we explain about your age group and about reminders on a child's iPhone starts with version 1.3.4 of Mapi.</p>
 
     <h2>Who is responsible</h2>
     <p>Mapi is developed by Hector Figueredo Añez, as an individual, in Mexico. If you have any questions about this policy, write to <a href="mailto:mapihabits@gmail.com">mapihabits@gmail.com</a>.</p>
@@ -67,12 +69,20 @@
     <h3>Motion and fitness</h3>
     <p>To know whether your iPhone is face down during a focus session. Motion data is read on your iPhone and isn't stored: only how long each session lasted is kept, along with the rest of your data.</p>
     <h3>Notifications</h3>
-    <p>For your reminders, which are scheduled on your iPhone. If you use streaks with friends or Your family, you also get notifications about what happens on another iPhone, such as “Ana is cheering you on” or “Nico finished a task”. Mapi's database prepares those, and Apple's notification service delivers them. To do that, the database stores an identifier that Apple creates so your iPhone can be notified, Mapi's language and whether you want them to make a sound. In the app you choose which notifications to get, and in your iPhone's settings you can turn them all off.</p>
+    <p>For your reminders, which are scheduled on your iPhone. If you use streaks with friends or Your family, you also get notifications about what happens on another iPhone, such as “Ana is cheering you on” or “Nico finished a task”. Mapi's database prepares those, and Apple's notification service delivers them. To do that, the database stores an identifier that Apple creates so your iPhone can be notified, Mapi's language and whether you want them to make a sound. In the app you choose which notifications to get, and in your iPhone's settings you can turn them all off. On a child's iPhone, an adult decides whether Mapi sends reminders, and never from midnight to 6 AM. The only one that can appear at that hour is the one that opens their tasks, if they tap “See my tasks” on a blocked app.</p>
     <h3>Screen Time</h3>
     <p>If you allow it, Mapi uses Apple's Screen Time tools to cover the apps you choose with a shield while you have tasks left. Apple doesn't let us see which apps you choose or how long you use them: your selection stays on your iPhone. That information never leaves your iPhone and isn't used for anything else, and you can remove the permission whenever you want.</p>
     <h3>Shortcuts</h3>
     <p>If you use Mapi's shortcut in the Shortcuts app, the app only notes on your iPhone how many times it ran.</p>
 
+    <h2>Your age group on iPhone</h2>
+    <p>Some laws require apps to ask the iPhone which age group each person is in: under 13, 13 to 15, 16 to 17, or 18 or older. Where one of them applies, your iPhone tells Mapi; depending on the place, Apple first shows you a sheet so you can decide. Mapi never receives your date of birth or asks you for a document. Everywhere else it doesn't ask anything and doesn't know your age.</p>
+    <p>With that answer, Mapi changes only two things:</p>
+    <ul>
+      <li>if you're under 18, it doesn't send usage statistics;</li>
+      <li>if you're under 13, it also pauses streaks with friends until an adult turns them on in Your family, and doesn't let you sign in with an account.</li>
+    </ul>
+    <p>Your iPhone stores which of those cases applies to you and when it was asked, not your age. That stays there: it doesn't go in the statistics, in Mapi's database or in the backups, and we don't share it with anyone. Mapi asks again once a year. If you'd rather not share it, the app works the same.</p>
     <h2>Mapi checks your photo</h2>
     <p>Before counting a photo, Mapi can check it: that it's new and from today, that it shows what the task is about (it reads the text in it and recognizes things like running shoes or a book, or your pose in yoga or meditation) and, if you chose a place, that you're there. What it checks depends on your plan and on what you choose. Apple's tools do all of that on your iPhone; the photo doesn't leave it.</p>
 
@@ -114,7 +124,7 @@
     <p>To know which parts of Mapi get used and where people get stuck, the app sends PostHog short notes about what happens: when you open it, the steps of the introduction, whether you added a task, whether you took a photo and whether Mapi approved it or had doubts, with the general reason (for example, that the task can't be seen), whether you gave a permission, whether you saw Mapi Plus and whether you bought it, and whether you sent or accepted a streak invitation. Each note includes your iPhone's model and system (not the name you gave it), the screen size, whether you're on Wi-Fi or cellular data, the app version, your language, your time zone, a random number for this installation and another for each visit.</p>
     <p>It never includes your photos, what Mapi sees in them, the names of your tasks, your nickname or your location, and it isn't linked to your Apple account or your Mapi account. We don't record your screen.</p>
     <p>PostHog Inc. stores this data for us on Amazon Web Services servers in the United States, for up to one year, and only uses it to provide us that service. Your IP address arrives with each note, but PostHog discards it and doesn't use it to find out where you are.</p>
-    <p>You can turn them off in Settings › Other › Share usage statistics. When you turn them off, Mapi stops sending them and forgets this installation's number. If your iPhone's region is in Europe, they start turned off. On a child's iPhone, with kids mode or joined to Your family, they aren't sent.</p>
+    <p>You can turn them off in Settings › Other › Share usage statistics. When you turn them off, Mapi stops sending them and forgets this installation's number. If your iPhone's region is in Europe, they start turned off. On a child's iPhone, with kids mode or joined to Your family, they aren't sent. They aren't sent either if your iPhone tells Mapi you're under 18; where it has to ask, nothing is sent before you answer (we explain it in “Your age group on iPhone”).</p>
 
     <h2>Backups</h2>
     <p>On iPhone, Mapi keeps a backup in your iCloud so you don't lose your tasks, photos, completed days, streak and settings if you change iPhones or delete the app. It goes in the private database of your iCloud account, which only you can see: we don't have access to it. It takes up space in your iCloud and updates when you open or close the app.</p>
@@ -182,10 +192,10 @@
     <p>Their photos, their location and what they do in other apps never leave their iPhone. Their iPhone doesn't use an Apple account.</p>
     <h3>The adult's permission</h3>
     <p>Before adding their child, the adult sees “Here's what Mapi saves about” and their child's name on their own iPhone, with the list above and a link to this policy, and taps “I agree”. Only then is the code created to join the child's iPhone, which lasts one day and works once. Without that permission, the database receives nothing from their iPhone. The database stores who gave the permission, when, and which notice they accepted.</p>
-    <p>A child can only have streaks with friends if an adult in their family turns them on and approves each one. Those friends see their nickname, their Mapi's outfit and whether they completed their day.</p>
+    <p>A child can only have streaks with friends if an adult in their family turns them on and approves each one. The same goes if their iPhone tells Mapi they're under 13, even without kids mode. Those friends see their nickname, their Mapi's outfit and whether they completed their day.</p>
     <h3>Seeing it, deleting it and how long it's kept</h3>
     <p>A child's data is kept while they're in their family. Any adult in the family sees in Your family what is stored about their child and can remove them whenever they want: when they do, the family's data about them is deleted from the database and their iPhone stops sending it. If they had streaks with friends, those go on until they end. It's also deleted if the family is deleted or if the person who created it deletes their account. And they can write to us to ask for a copy of their child's data or for us to delete it.</p>
-    <p>Beyond what we explain here, Mapi doesn't collect data from minors. Answers about why people cancel Plus arrive without anything that identifies who answered. Usage statistics aren't sent from a child's iPhone.</p>
+    <p>Beyond what we explain here, Mapi doesn't collect data from minors. Answers about why people cancel Plus arrive without anything that identifies who answered. Usage statistics aren't sent from a child's iPhone, or from anyone whose iPhone says they're under 18. For someone aged 13 to 17 who uses streaks with friends on their own, we store what we explain in “Streaks with friends and Your family”, and they can delete it from the app.</p>
 
     <h2>Your rights</h2>
     <p>Since your tasks, your photos and your streak are on your phone and in your backup, you decide about them: you can delete tasks and photos from the app, or everything, by deleting the app and its backup. Careful: deleting the app deletes your streak and your photos from the phone; if the backup is on, they're still there, and Mapi offers to bring them back when you reinstall it.</p>
