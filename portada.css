@@ -105,19 +105,46 @@ a.boton:hover { transform: translateY(-2px); }
 .sello-android small { margin-bottom: 3px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.01em; }
 /* Junto al sello, lo demás es un enlace con flechita, para que el sello sea el único botón (19 nov). */
 .hero .acciones, .cierre .acciones { align-items: center; gap: 18px 22px; }
-.hero .acciones .boton-claro, .cierre .acciones .boton-claro {
+.hero .acciones .boton-claro {
   padding: 0 4px; background: none; box-shadow: none; border-radius: 6px;
   font-family: var(--normal); font-weight: 600; font-size: 1.05rem; color: #FFFFFF;
 }
-.hero .acciones .boton-claro::after, .cierre .acciones .boton-claro::after {
+.hero .acciones .boton-claro::after {
   content: ""; width: 8px; height: 8px; margin-left: 2px; opacity: 0.85;
   border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
   transform: rotate(45deg) translateY(-3px);
 }
-.cierre .acciones .boton-claro::after { transform: rotate(-45deg); }
-.hero .acciones a.boton-claro:hover, .cierre .acciones a.boton-claro:hover { transform: none; color: var(--luna-clara); }
+.hero .acciones a.boton-claro:hover { transform: none; color: var(--luna-clara); }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .acciones-centro { justify-content: center; }
+/* En la compu (28 dic), los sellos van más grandes y al centro de su columna, con el enlace debajo, como en el
+   teléfono. De 52 a 62 px de alto, los dos por igual; entre ellos quedan 18 px, más del cuarto que pide Apple. */
+@media (min-width: 900px) {
+  .hero .acciones, .cierre .acciones { flex-direction: column; gap: 18px; margin-top: 30px; }
+  .sellos { gap: 16px; }
+  .sello-tienda { border-radius: 12px; }
+  .sello-tienda img { height: 62px; }
+  .sello-android { gap: 11px; height: 62px; padding: 0 16px 0 14px; border-radius: 13px; }
+  .sello-android svg { width: 38px; }
+  .sello-android span { font-size: 25px; }
+  .sello-android small { margin-bottom: 4px; font-size: 13.7px; }
+}
+/* Las redes de Mapi, al final (28 dic): tres círculos con su nombre debajo. */
+.redes { margin-top: 20px; }
+.redes-titulo { margin: 0; color: #FFFFFF; font-weight: 600; font-size: 1.05rem; }
+.redes-lista { display: flex; justify-content: center; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.redes-lista a {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 86px;
+  color: #DDE1F7; font-size: 0.92rem; font-weight: 600; text-decoration: none;
+}
+.redes-icono {
+  display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.redes-icono svg { display: block; width: 25px; height: 25px; }
+.redes-lista a:hover { color: var(--luna-clara); }
+.redes-lista a:hover .redes-icono { background: var(--luna); color: var(--tinta); }
 
 /* Fichas: la etiqueta de arriba de cada captura (24 nov). Blanca medio transparente sobre el cielo claro y
    apenas blanca con letra blanca sobre el oscuro. La de Plus va en tinta con letra de luna, como en la 8. */
@@ -243,12 +270,15 @@ a.boton:hover { transform: translateY(-2px); }
   .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
   .hero-texto { text-align: left; padding-bottom: 56px; }
   .entrada { margin-left: 0; }
-  .hero .acciones { justify-content: flex-start; }
-  .hero .sellos { justify-content: flex-start; }
   .hero-escena { width: 100%; margin: 0; }
   .suelo-espacio { height: 84px; }
   /* Los cerros de atrás se desvanecen antes de llegar al texto. */
   .lejos { mask: url(#desvanece); }
+}
+/* En una ventana angosta de compu o un iPad acostado, el titular ocupa tres renglones y el texto queda más alto que
+   el dibujo: la colina baja con él, para que «Mira cómo funciona» no caiga sobre la ola crema (28 dic). */
+@media (min-width: 900px) and (max-width: 1179px) {
+  .hero .hero-escena { align-self: end; }
 }
 
 /* Secciones */
