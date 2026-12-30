@@ -120,6 +120,7 @@
     regreso = enlace;
     clearTimeout(reloj);
     var inicio = Date.now();
+    anotar(inicio);
     // Si el reloj sonó tarde, fue porque la página estuvo dormida: el App Store sí se abrió.
     reloj = setTimeout(function () { if (!document.hidden && Date.now() - inicio < ESPERA + 1500) mostrar(); }, ESPERA);
   });
@@ -128,4 +129,12 @@
   // Se quedó en blanco y la persona regresó con la flecha: ahí sí hace falta.
   window.addEventListener("pagehide", function () { clearTimeout(reloj); });
   window.addEventListener("pageshow", function (e) { if (e.persisted && regreso) mostrar(); });
+  // Igual si al regresar la página se cargó de nuevo. La hora se anota en ese paso del historial y se borra al usarla.
+  function anotar(hora) {
+    try { history.replaceState(Object.assign({}, history.state, { tienda: hora }), ""); } catch (e) {}
+  }
+  var hora = history.state && history.state.tienda;
+  if (hora) anotar(0);
+  // mapihabitos.com/?ayuda la enseña de una vez, para revisarla en un iPhone aunque el App Store sí se abra.
+  if ((hora && Date.now() - hora < 600000) || /[?&]ayuda\b/.test(location.search)) mostrar();
 })();
